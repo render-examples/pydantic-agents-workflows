@@ -278,7 +278,7 @@ To stop a demo quickly, suspend the API service or set `DEMO_DAILY_QUESTION_LIMI
 ## Security
 
 - The API has a public `onrender.com` URL and no login. Set `DEMO=true` to limit usage, and set monthly spend limits in the OpenAI and Anthropic consoles.
-- `RENDER_API_KEY` can access every service in its workspace. Use a separate workspace for a public deploy.
+- Use a [scoped API key](https://render.com/docs/api-keys#permissions) for `RENDER_API_KEY` with only two permissions: **Workflows: Read** to get task run results, and **Run workflow tasks: Run** to start task runs. Set every other resource type to no access. The key still applies to every workflow in its workspace, so use a separate workspace for a public deploy.
 - Only the browser that started a run can poll it or open its logs. `POST /ask` returns a `progress_token`, and `GET /ask/{run_id}` returns 404 without the matching token.
 - Outside demo mode, the browser sends a random UUID in the `X-Client-Id` header, and each browser sees only its own history.
 - The API accepts browser requests only from the frontend origin in `CORS_ORIGINS`. The local default is `http://localhost:3000`.
